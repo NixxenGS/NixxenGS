@@ -7,3 +7,9 @@ local.properties
 captures/
 .externalNativeBuild/
 .cxx/
+
+# Signing material — never commit (credentials live in env/CI secrets only)
+keystore/
+*.jks
+*.keystore
+keystore.properties
