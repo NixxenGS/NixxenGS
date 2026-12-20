@@ -3,12 +3,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Release signing: CI secrets win when present (see README); otherwise the
-// sideload keystore checked into keystore/ keeps every build installable over
-// the previous one.
-val ksFile = System.getenv("HH_KEYSTORE_FILE")?.let { file(it) } ?: rootProject.file("keystore/sideload.jks")
-val ksPassword = System.getenv("HH_KEYSTORE_PASSWORD") ?: "hhcompanion"
-val ksAlias = System.getenv("HH_KEY_ALIAS") ?: "hhcompanion"
+// Release signing: credentials come ONLY from environment/CI secrets.
+// No keystore is checked into this repo and no passwords live in source.
+// Required env: HH_KEYSTORE_FILE, HH_KEYSTORE_PASSWORD, HH_KEY_ALIAS,
+// HH_KEY_PASSWORD. Without them, release signing fails by design.
+val ksFile = System.getenv("HH_KEYSTORE_FILE")?.let { file(it) }
+val ksPassword = System.getenv("HH_KEYSTORE_PASSWORD")
+val ksAlias = System.getenv("HH_KEY_ALIAS")
 val ksKeyPassword = System.getenv("HH_KEY_PASSWORD") ?: ksPassword
 
 val buildNumber = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
