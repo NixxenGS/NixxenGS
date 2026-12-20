@@ -3,12 +3,13 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
-// Release signing: CI secrets win when present (see README); otherwise the
-// sideload keystore checked into keystore/ keeps every build installable over
-// the previous one.
-val ksFile = System.getenv("OSR_KEYSTORE_FILE")?.let { file(it) } ?: rootProject.file("keystore/sideload.jks")
-val ksPassword = System.getenv("OSR_KEYSTORE_PASSWORD") ?: "osrcompanion"
-val ksAlias = System.getenv("OSR_KEY_ALIAS") ?: "osrcompanion"
+// Release signing: credentials come ONLY from environment/CI secrets.
+// No keystore is checked into this repo and no passwords live in source.
+// Required env: OSR_KEYSTORE_FILE, OSR_KEYSTORE_PASSWORD, OSR_KEY_ALIAS,
+// OSR_KEY_PASSWORD. Without them, release signing fails by design.
+val ksFile = System.getenv("OSR_KEYSTORE_FILE")?.let { file(it) }
+val ksPassword = System.getenv("OSR_KEYSTORE_PASSWORD")
+val ksAlias = System.getenv("OSR_KEY_ALIAS")
 val ksKeyPassword = System.getenv("OSR_KEY_PASSWORD") ?: ksPassword
 
 val buildNumber = (project.findProperty("buildNumber") as String?)?.toIntOrNull() ?: 1
